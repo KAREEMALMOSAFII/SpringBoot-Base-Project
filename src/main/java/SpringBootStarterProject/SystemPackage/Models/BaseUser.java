@@ -65,7 +65,7 @@ public class BaseUser implements UserDetails {
     @JsonIgnore
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return null;
+        return java.util.List.of();
     }
     @JsonIgnore
     @Override
