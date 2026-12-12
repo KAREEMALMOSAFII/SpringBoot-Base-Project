@@ -27,8 +27,8 @@ Java 17, Spring Boot 3.2, Spring Security, Spring Data JPA, PostgreSQL, Redis, R
 
 Be aware of what is not switched on:
 
-- The account service and controller (`SystemPackage/Services/ClientAuthService`, `Controllers/ClientAccountController`) are commented out. They came from the application this template was extracted from, so **register and login endpoints are not exposed yet**. The commented service shows the intended flow: register, email confirmation code, login with rate limiting, token storage.
-- The logging aspect (`Aspect/AspectClass`) is commented out as well. [Library_Managment_System](https://github.com/KAREEMALMOSAFII/Library_Managment_System) has a working version.
+- The account service and controller (`SystemPackage/Services/ClientAuthService`, `Controllers/ClientAccountController`) are commented out. They came from the application this template was extracted from, so **register and login endpoints are not exposed yet**. A concrete `Client` entity (extending `BaseUser`) and `ClientRepository` are active, and `UserDetailsService` loads users by email through them. The commented service shows the intended flow: register, email confirmation code, login with rate limiting, token storage.
+- The logging aspect (`Aspect/AspectClass`) is commented out as well. [Library_Managment_System](https://github.com/KAREEMALMOSAFII/library-management-system) has a working version.
 - `SecurityConfiguration` still lists some URL patterns from the original app (`cities`, `places`, `trips`). Replace them with your own routes.
 
 ## Run it
