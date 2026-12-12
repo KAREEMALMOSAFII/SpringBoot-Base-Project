@@ -2,10 +2,10 @@ package SpringBootStarterProject.ManagingPackage.Security.Config;
 
 //import SpringBootStarterProject.ManagingPackage.auditing.ApplicationAuditingAware;
 //import SpringBootStarterProject.ManagingPackage.auditing.ApplicationAuditingAware;
-//import SpringBootStarterProject.UserPackage.Models.Client;
 //import SpringBootStarterProject.UserPackage.Models.Manager;
 //import SpringBootStarterProject.UserPackage.Repositories.ClientRepository;
 //import SpringBootStarterProject.UserPackage.Repositories.ManagerRepository;
+import SpringBootStarterProject.SystemPackage.Repositories.ClientRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,7 +24,7 @@ import org.springframework.web.client.RestTemplate;
 @RequiredArgsConstructor
 public class ApplicationConfig {
 
-    private final PatronRepository bookRepository;
+    private final ClientRepository clientRepository;
 //    private final ManagerRepository managerRepository;
 
 
@@ -87,7 +87,7 @@ public class ApplicationConfig {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        return username ->bookRepository
+        return username -> clientRepository
                 .findByEmail(username)
                         .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + username));
     }
