@@ -1,5 +1,7 @@
 # Spring Boot Base Project
 
+[![CI](https://github.com/KAREEMALMOSAFII/springboot-base-project/actions/workflows/ci.yml/badge.svg)](https://github.com/KAREEMALMOSAFII/springboot-base-project/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A starting point for Spring Boot 3 REST services. It collects the building blocks I kept rewriting in backend projects: JWT security, a Redis cache setup, password rules, PayPal checkout, email sending and a central exception handler, already wired together on Java 17.
 
 It was extracted from a larger application, so read the **Status** section before relying on a piece.
